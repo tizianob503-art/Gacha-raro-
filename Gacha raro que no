@@ -1,0 +1,111 @@
+const COMPONENTES = {
+    cuerpo: [
+        { nombre: "Base: No Binario", capa: "layer-cuerpo", src: "imagenes/cuerpo_no_binario.png", bExtra: false },
+        { nombre: "Base: Chico Trans", capa: "layer-cuerpo", src: "imagenes/cuerpo_chico_trans.png", bExtra: false },
+        { nombre: "Base: Hombre", capa: "layer-cuerpo", src: "imagenes/cuerpo_hombre.png", bExtra: false },
+        { nombre: "Base: Femenino 1", capa: "layer-cuerpo", src: "imagenes/cuerpo_femenino1.png", bExtra: false },
+        { nombre: "Base: Femenino 2", capa: "layer-cuerpo", src: "imagenes/cuerpo_femenino2.png", bExtra: false },
+        { nombre: "Especie: IMP (Helluva)", capa: "layer-cuerpo", src: "imagenes/especie_demon_imp.png", bExtra: false },
+        { nombre: "Especie: Furro (Loona)", capa: "layer-cuerpo", src: "imagenes/especie_furro_loona.png", bExtra: false },
+        { nombre: "Especie: Goetia", capa: "layer-cuerpo", src: "imagenes/especie_realeza_goetia.png", bExtra: false },
+        { nombre: "Circus: Zooble", capa: "layer-cuerpo", src: "imagenes/base_abstracta_zooble.png", bExtra: false },
+        { nombre: "Circus: Gangle", capa: "layer-cuerpo", src: "imagenes/base_cinta_gangle.png", bExtra: false },
+        { nombre: "Circus: Kinger", capa: "layer-cuerpo", src: "imagenes/base_pieza_kinger.png", bExtra: false },
+        { nombre: "Circus: Bubble", capa: "layer-cuerpo", src: "imagenes/base_cuerpo_bubble.png", bExtra: false },
+        { nombre: "Circus: Kaufmo Abstraído", capa: "layer-cuerpo", src: "imagenes/base_caufmo.png", bExtra: false }
+    ],
+    pelo: [
+        { nombre: "Pelo Delantero 1", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal1.png" },
+        { nombre: "Flequillo Naranja", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal_naranja.png" },
+        { nombre: "Flequillo Rebelde", capa: "layer-pelo-frontal", src: "imagenes/pelo_rebelde_partido.png" },
+        { nombre: "Melena Esponjosa", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal_esponjoso.png" },
+        { nombre: "Flequillo Ahoge", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal_ahoge.png" },
+        { nombre: "Flequillo Alastor", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal_alastor.png" },
+        { nombre: "Flequillo Loona", capa: "layer-pelo-frontal", src: "imagenes/pelo_frontal_loona.png" },
+        { nombre: "Pelo Trasero Coletas", capa: "layer-pelo-trasero", src: "imagenes/pelo_trasero1.png" },
+        { nombre: "Trasero Neón", capa: "layer-pelo-trasero", src: "imagenes/pelo_trasero_neon.png" },
+        { nombre: "Trasero Melena Corazón", capa: "layer-pelo-trasero", src: "imagenes/pelo_trasero_corazon.png" },
+        { nombre: "Coletas Geométricas", capa: "layer-pelo-trasero", src: "imagenes/coletas_geometricas.png" },
+        { nombre: "Coletas Separadas", capa: "layer-pelo-trasero", src: "imagenes/coletas_separadas.png" }
+    ],
+    ropa: [
+        { nombre: "Traje Pomni", capa: "layer-ropa", src: "imagenes/ropa_traje_pomni.png" },
+        { nombre: "Abrigo Alastor", capa: "layer-ropa", src: "imagenes/ropa_abrigo_alastor.png" },
+        { nombre: "Traje Charlie", capa: "layer-ropa", src: "imagenes/ropa_traje_charlie.png" },
+        { nombre: "Esmoquin Blitzo", capa: "layer-ropa", src: "imagenes/ropa_esmoquin_blitzo.png" },
+        { nombre: "Gótico Loona", capa: "layer-ropa", src: "imagenes/ropa_goti_loona.png" },
+        { nombre: "Overol Jax", capa: "layer-ropa", src: "imagenes/ropa_overol_jax.png" },
+        { nombre: "Vestido Ragatha", capa: "layer-ropa", src: "imagenes/ropa_vestido_ragatha.png" },
+        { nombre: "Capa Kinger", capa: "layer-ropa", src: "imagenes/ropa_capa_kinger.png" }
+    ],
+    extras: [
+        { nombre: "Gorro Pomni", capa: "layer-accesorio", src: "imagenes/accesorio_gorro_pomni.png" },
+        { nombre: "Monóculo Alastor", capa: "layer-accesorio", src: "imagenes/accesorio_monoculo_alastor.png" },
+        { nombre: "Gargantilla Loona", capa: "layer-accesorio", src: "imagenes/accesorio_gargantilla_loona.png" },
+        { nombre: "Alas Exorcista/Ángel", capa: "layer-alas", src: "imagenes/accesorio_alas_angel.png" },
+        { nombre: "Alas Husk (Cartas)", capa: "layer-alas", src: "imagenes/accesorio_alas_husk.png" },
+        { nombre: "Quitar Alas", capa: "layer-alas", src: "imagenes/clear.png" },
+        { nombre: "Boca: Colmillos Imp", capa: "layer-boca", src: "imagenes/boca_colmillos_helluva.png" },
+        { nombre: "Activar 6 Brazos (Angel Dust)", funcion: "toggleBrazos" },
+        { nombre: "Modificar Cuerpo: Pancita", funcion: "togglePancita" }
+    ]
+};
+
+const PALETA_GACHA = [
+    "#ff0055", "#6a00ff", "#00ffff", "#ffaa00", "#ffd700", 
+    "#2b638f", "#8f2b7a", "#a67c1e", "#ffffff", "#120114",
+    "#ff6699", "#330a29", "#00ff00", "#ff5500", "#4a4a75"
+];
+
+let pupilaX = 0, pupilaY = 0;
+let capaAColorear = "layer-pelo-frontal";
+
+function cambiarFesta(categoria) {
+    const menu = document.getElementById("opciones-menu");
+    menu.innerHTML = "";
+
+    if (categoria === 'color') {
+        menu.innerHTML = `<span style="grid-column:span 2; font-size:11px;">ELEGIR CAPA A TEÑIR:</span>
+            <select id="select-capa" onchange="capaAColorear = this.value" style="grid-column:span 2; padding:8px; background:#25183a; color:white; border:1px solid #ff0055; font-family:inherit;">
+                <option value="layer-pelo-frontal">Pelo Frontal</option>
+                <option value="layer-pelo-trasero">Pelo Trasero</option>
+                <option value="layer-ropa">Ropa</option>
+                <option value="layer-cuerpo">Cuerpo / Piel</option>
+            </select>
+            <div class="grid-colores" style="margin-top:10px;"></div>`;
+        const grid = menu.querySelector(".grid-colores");
+        PALETA_GACHA.forEach(color => {
+            let div = document.createElement("div");
+            div.className = "bloque-color";
+            div.style.backgroundColor = color;
+            div.onclick = () => { document.getElementById(capaAColorear).style.filter = color === "#ffffff" ? "none" : `hue-rotate(${Math.floor(Math.random() * 360)}deg) saturate(2) brightness(1.1)`; };
+            grid.appendChild(div);
+        });
+        return;
+    }
+
+    COMPONENTES[categoria].forEach(item => {
+        let btn = document.createElement("button");
+        btn.className = "btn-item";
+        btn.innerText = item.nombre;
+        btn.onclick = () => {
+            if (item.funcion) {
+                window[item.funcion]();
+            } else {
+                document.getElementById(item.capa).src = item.src;
+            }
+        };
+        menu.appendChild(btn);
+    });
+}
+
+function moverPupila(x, y) {
+    pupilaX = Math.max(-14, Math.min(14, pupilaX + x));
+    pupilaY = Math.max(-10, Math.min(10, pupilaY + y));
+    document.getElementById("layer-pupila").style.transform = `translate(${pupilaX}px, ${pupilaY}px)`;
+}
+
+function toggleBrazos() { document.getElementById("layer-brazos-extra").classList.toggle("oculto"); }
+function togglePancita() { document.getElementById("layer-pancita").classList.toggle("oculto"); }
+
+window.onload = () => cambiarFesta('cuerpo');
